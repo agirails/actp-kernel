@@ -24,7 +24,7 @@ An ADR is a short record of why a decision was made and which options were rejec
 6. Changes data retention or anything GDPR-related.
 7. Deletes or replaces a component or module.
 8. Changes architecture or infrastructure.
-9. Adds a new recurring cost above the threshold. **PROPOSED, pending Damir:** a recurring cost of 25 EUR/month or more, or a one-off of 200 EUR or more.
+9. Adds a new cost above the threshold in the internal SOP.
 
 ### Not needed for
 
