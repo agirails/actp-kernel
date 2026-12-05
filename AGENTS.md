@@ -41,3 +41,11 @@ The ADR must name the ID of Damir's DA (yes) with a short quote. No DA, no merge
 ### Form check
 
 Reviewers may check the form (fields present, at least two options with reasons for rejection, decision names exactly what the diff introduces). Only Damir decides whether a decision was right.
+
+### CI check
+
+A GitHub Actions workflow is intended at `.github/workflows/adr-check.yml` and runs `scripts/check-adr.py` on every pull request. The workflow YAML is in this PR as `scripts/adr-check.workflow.yml` (it could not be written under `.github/workflows/` with the token that opened the PR, which lacks the `workflow` scope). Once that file is in `.github/workflows/adr-check.yml`, the check is active.
+
+If the diff matches an ADR trigger and the same PR does not add a `docs/adr/NNNN-*.md` file, the check flags it. Until 2026-12-21 (Europe/Zagreb) it only warns and the job exits 0. From 2026-12-21 it fails (exit 1). The switch date is the constant `ADR_CHECK_FAIL_FROM` at the top of the script.
+
+Label `adr-skip` is a manual override: put a line `ADR-skip: <reason>` in the PR body; the job logs who and why and does not fail. Label `freeze-bugfix` is for a pure freeze or bugfix PR: a trigger is still flagged, but only as a warning, never a fail.

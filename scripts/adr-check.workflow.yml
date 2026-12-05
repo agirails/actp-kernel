@@ -1,0 +1,38 @@
+name: ADR check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  adr-check:
+    name: ADR trigger check
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned by full-length SHA. Same pin as actp-kernel CI (v4.2.2).
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Fetch the PR base
+        run: git fetch --no-tags origin ${{ github.event.pull_request.base.sha }}
+
+      - name: Check for an ADR when a trigger is present
+        env:
+          ADR_REPO: ${{ github.event.repository.name }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 -c 'import json, os; body = json.load(open(os.environ["GITHUB_EVENT_PATH"])).get("pull_request", {}).get("body") or ""; open("/tmp/pr-body.txt","w").write(body)'
+          python3 scripts/check-adr.py \
+            --repo "$ADR_REPO" \
+            --base "$BASE_SHA" \
+            --head "$HEAD_SHA" \
+            --labels "$PR_LABELS" \
+            --pr-author "$PR_AUTHOR" \
+            --pr-body /tmp/pr-body.txt
