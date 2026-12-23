@@ -189,8 +189,8 @@ In agirails.app web:
   git commit -m "ops: indexer follows mainnet redeploy to new kernel"
   git push origin master   # Vercel auto-deploys
 
-In agirails-mcp-server and n8n-nodes-actp:
-  cd "<each>"
+In agirails-mcp-server:
+  cd "<repo>"
   npm install @agirails/sdk@latest
   npm test && npm run build
   # Bump version, commit, tag, push, publish

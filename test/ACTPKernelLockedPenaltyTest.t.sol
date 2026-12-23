@@ -7,7 +7,7 @@ import "../src/tokens/MockUSDC.sol";
 import "../src/escrow/EscrowVault.sol";
 
 /**
- * Coverage for the four new behaviors introduced alongside requesterPenaltyBpsLocked:
+ * Coverage for the three new behaviors introduced alongside requesterPenaltyBpsLocked:
  *
  *   1. Penalty rate locked at createTransaction — governance changes to
  *      requesterPenaltyBps do not retroactively re-price open transactions.
@@ -15,7 +15,6 @@ import "../src/escrow/EscrowVault.sol";
  *      already drained the escrow (remaining == 0).
  *   3. Pauser can no longer act as resolver for DISPUTED → SETTLED/CANCELLED.
  *      Only admin may resolve.
- *   4. (X402Relay-side test lives in X402RelayDustGuardTest.t.sol.)
  */
 contract ACTPKernelLockedPenaltyTest is Test {
     ACTPKernel kernel;

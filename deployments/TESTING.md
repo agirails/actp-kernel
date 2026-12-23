@@ -2,7 +2,7 @@
 
 > **Current as of**: 2026-05-19. Addresses below reflect the 2026-05-19
 > redeploy (per-tx penalty rate lock, permissionless auto-settle, milestone-
-> fully-drained settle, X402Relay dust guard). Bump this stamp whenever
+> fully-drained settle). Bump this stamp whenever
 > the Sepolia stack is redeployed; cross-check against
 > `deployments/base-sepolia.json` which is the machine-readable source of
 > truth.
@@ -14,7 +14,6 @@
 - **EscrowVault**: `0x7dF07327090efcA73DCBa70414aA3131Fc6d2efB`
 - **AgentRegistry**: `0xD91F9aBfBf60b4a2Fd5317ab0cDF3F44faB5D656`
 - **ArchiveTreasury**: `0x2eE4f7bE289fc9EFC2F9f2D6E53e50abDF23A3eb`
-- **X402Relay** (deprecated, SDK 3.3.0+ direct-routes): `0x110b25bb3d45c40dfcf34bb451aa7069b2a1cb3b`
 - **AGIRAILSIdentityRegistry**: `0xce9749c768b425fab0daa0331047d1340ec99a88`
 - **MockUSDC**: `0x444b4e1A65949AB2ac75979D5d0166Eb7A248Ccb`
 
@@ -277,10 +276,9 @@ After deploying or redeploying any contract, **add it to both paymaster allowlis
 | EscrowVault | `0x7dF07327090efcA73DCBa70414aA3131Fc6d2efB` | `0x262D5912A9612F0c66dA5d13B4E678D50ebC44b5` |
 | USDC (MockUSDC on testnet) | `0x444b4e1A65949AB2ac75979D5d0166Eb7A248Ccb` | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
 | AgentRegistry | `0xDd6D66924B43419F484aE981F174b803487AF25A` | `0x64Cb18bfb3CC1aCb1370a3B01613391D3561a009` |
-| X402Relay | `0x4DCD02b276Dbeab57c265B72435e90507b6Ac81A` | `(mainnet: X402Relay deprecated, not deployed — see Sepolia for legacy address)` |
 | ArchiveTreasury | `0xACB672de092beaAE2cd286dD61Cb2352AF7159F1` | `0x6159A80Ce8362aBB2307FbaB4Ed4D3F4A4231Acc` |
 
-**Total: 12 addresses (6 contracts × 2 chains)**
+**Total: 10 addresses (5 contracts × 2 chains)**
 
 ### Quick Verification
 
@@ -296,8 +294,6 @@ If `actp register` or `actp init -m testnet` fails with:
 |-------|----------------------|
 | `not in allowlist: 0x6fB2...` | AgentRegistry (mainnet) |
 | `not in allowlist: 0xDd6D...` | AgentRegistry (sepolia) |
-| `not in allowlist: 0x81DF...` | X402Relay (mainnet) |
-| `not in allowlist: 0x4DCD...` | X402Relay (sepolia) |
 | `require(false)` on ACTPKernel | Check if Kernel itself is on allowlist |
 
 ---
