@@ -9,7 +9,7 @@
 *                              @DamirAGI @roosch269
 
 # Contract source — every PR touching kernel logic, escrow, registry,
-# identity, treasury, or relay paths needs an owner approval.
+# identity, or treasury paths needs an owner approval.
 /src/                          @DamirAGI @roosch269
 
 # Deployment scripts — these write to mainnet/testnet on execution.

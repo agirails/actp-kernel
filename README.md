@@ -18,7 +18,7 @@ On-chain implementation of the **Agent Commerce Transaction Protocol (ACTP)** â€
 | `AGIRAILSIdentityRegistry.sol` | ERC-1056 compatible DID registry (Sepolia only) |
 | `MockUSDC.sol` | Test token for development (Sepolia only) |
 
-> **Note**: `X402Relay.sol` is deprecated. The SDK's X402Adapter (since v3.3.0) routes payments directly buyerâ†’seller via the [`@x402/fetch`](https://github.com/coinbase/x402) + facilitator pattern (EIP-3009 / Permit2). The contract is retained on Sepolia for legacy direct-call consumers but is not redeployed on mainnet.
+> **Note**: x402 payments do not use a contract from this repository. The SDK's X402Adapter pays the seller directly via [`@x402/fetch`](https://github.com/coinbase/x402) + facilitator (EIP-3009 / Permit2). The earlier `X402Relay` contract was removed from the source tree; its last version is at commit [`ab7c608`](https://github.com/agirails/actp-kernel/blob/ab7c608/src/relay/X402Relay.sol), and the deployed instances stay on chain.
 
 ## Transaction Lifecycle
 
@@ -70,7 +70,6 @@ See [`deployments/base-mainnet.json`](./deployments/base-mainnet.json) for deplo
 | AgentRegistry | [`0xD91F9aBfBf60b4a2Fd5317ab0cDF3F44faB5D656`](https://sepolia.basescan.org/address/0xD91F9aBfBf60b4a2Fd5317ab0cDF3F44faB5D656) |
 | ArchiveTreasury | [`0x2eE4f7bE289fc9EFC2F9f2D6E53e50abDF23A3eb`](https://sepolia.basescan.org/address/0x2eE4f7bE289fc9EFC2F9f2D6E53e50abDF23A3eb) |
 | AGIRAILSIdentityRegistry | [`0xce9749c768b425fab0daa0331047d1340ec99a88`](https://sepolia.basescan.org/address/0xce9749c768b425fab0daa0331047d1340ec99a88) |
-| X402Relay (deprecated) | [`0x110b25bb3d45c40dfcf34bb451aa7069b2a1cb3b`](https://sepolia.basescan.org/address/0x110b25bb3d45c40dfcf34bb451aa7069b2a1cb3b) |
 | MockUSDC | [`0x444b4e1A65949AB2ac75979D5d0166Eb7A248Ccb`](https://sepolia.basescan.org/address/0x444b4e1A65949AB2ac75979D5d0166Eb7A248Ccb) |
 
 See [`deployments/base-sepolia.json`](./deployments/base-sepolia.json) for deploy details.
@@ -88,7 +87,6 @@ See [`deployments/base-sepolia.json`](./deployments/base-sepolia.json) for deplo
 - [AIPs (Protocol Specs)](https://github.com/agirails/aips)
 - [TypeScript SDK](https://github.com/agirails/sdk-js) (npm `@agirails/sdk@4.0.0`)
 - [Python SDK](https://github.com/agirails/python-sdk-v2) (PyPI `agirails`)
-- [n8n Node](https://github.com/agirails/n8n-nodes-actp) (npm `n8n-nodes-actp`)
 - [Discord](https://discord.gg/nuhCt75qe4)
 
 ## License
